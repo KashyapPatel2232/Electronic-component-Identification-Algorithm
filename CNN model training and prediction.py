@@ -52,8 +52,14 @@ for component in component_images.keys():
 images = np.array(images)
 labels = np.array(labels)
 
-# Perform one-hot encoding on the labels
-labels = to_categorical(labels)
+# Create a mapping from string labels to integer indices
+unique_labels = sorted(list(set(labels)))
+label_to_int = {label: i for i, label in enumerate(unique_labels)}
+int_labels = np.array([label_to_int[label] for label in labels])
+
+
+# Perform one-hot encoding on the integer-encoded labels
+labels = to_categorical(int_labels)
 
 # Split the data into training and testing sets
 train_images, test_images, train_labels, test_labels = train_test_split(images, labels, test_size=0.2, random_state=42)
